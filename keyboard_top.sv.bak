@@ -1,0 +1,14 @@
+module keyboard_top (
+    input  logic clk,
+    input  logic reset,          // active-high reset (e.g., from KEY[0])
+
+    // Keypad on JP3 (IO7-IO0)
+    output logic [3:0] row_out,  // IO7-IO4 → rows (driven)
+    input  logic [3:0] col_in,   // IO3-IO0 ← columns (read)
+
+    // Outputs to Combo Board on JP2 (IO12-IO8)
+    output logic       key_validn,
+    output logic [3:0] key_code
+);
+
+
